@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -20,6 +21,9 @@ namespace StarterAssets
         [Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
+
+		[Header("Camera Lock")]
+		public bool isTargetLocked;
 
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
@@ -45,6 +49,11 @@ namespace StarterAssets
 		{
 			SprintInput(value.isPressed);
 		}
+
+		public void OnTargetLock(InputValue value)
+		{
+			TargetLockInput(value.isPressed);
+		}
 #endif
 
 
@@ -65,7 +74,14 @@ namespace StarterAssets
 
 		public void SprintInput(bool newSprintState)
 		{
+			Debug.Log(newSprintState);
 			sprint = newSprintState;
+		}
+
+		public void TargetLockInput(bool newTargetLockState)
+		{
+			Debug.Log(newTargetLockState);
+			isTargetLocked = newTargetLockState;
 		}
 		
 		private void OnApplicationFocus(bool hasFocus)

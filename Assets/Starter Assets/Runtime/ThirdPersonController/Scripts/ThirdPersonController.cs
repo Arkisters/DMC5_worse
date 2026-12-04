@@ -106,6 +106,10 @@ namespace StarterAssets
         private StarterAssetsInputs _input;
         private GameObject _mainCamera;
 
+        [SerializeField] private TargetLockSystem targetLockSystem; 
+
+        //private TargetlockSystem _lock;
+
         private const float _threshold = 0.01f;
 
         private bool _hasAnimator;
@@ -159,6 +163,7 @@ namespace StarterAssets
             JumpAndGravity();
             GroundedCheck();
             Move();
+            CameraLock();
         }
 
         private void LateUpdate()
@@ -345,6 +350,24 @@ namespace StarterAssets
             if (_verticalVelocity > _terminalVelocity)
             {
                 _verticalVelocity += Gravity * Time.deltaTime;
+            }
+        }
+
+        private void CameraLock()
+        {
+            if (targetLockSystem == null)
+            {
+                Debug.LogError("TargetLockSystem reference is missing!", this);
+                return;
+            }
+
+            if (_input.isTargetLocked)
+            {
+                targetLockSystem.CamLocked();
+            }
+            else
+            {
+                targetLockSystem.CamUnlocked();
             }
         }
 
