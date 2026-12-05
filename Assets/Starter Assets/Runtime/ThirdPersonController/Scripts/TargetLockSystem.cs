@@ -19,10 +19,10 @@ public class TargetLockSystem : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-      if (targetLocked != false)
+      /*if (targetLocked != false)
         {
             targetLocked = false;
-        }
+        }*/
     }
 
     // Update is called once per frame
@@ -39,20 +39,13 @@ public class TargetLockSystem : MonoBehaviour
     }*/
 
     public void CamUnlocked()
-    {
-        if (targetLocked == false)
-        {
-            cameraAnimator.SetBool("IsLocked", false);
-        }
-        
+    {   
+        cameraAnimator.SetBool("IsLocked", false);
     }
 
     public void CamLocked()
     {
-        if (targetLocked == true)
-        {
-            cameraAnimator.SetBool("IsLocked", false);
-        }
+        cameraAnimator.SetBool("IsLocked", true);    
     }
 
     
