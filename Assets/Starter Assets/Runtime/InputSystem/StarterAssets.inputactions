@@ -44,7 +44,7 @@
                 },
                 {
                     "name": "TargetLock",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "82f0515c-8f55-4146-96e2-eb896ffb63d6",
                     "expectedControlType": "",
                     "processors": "",
