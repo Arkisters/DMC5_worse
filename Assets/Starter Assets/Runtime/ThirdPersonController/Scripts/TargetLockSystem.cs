@@ -16,13 +16,14 @@ public class TargetLockSystem : MonoBehaviour
     public CinemachineCamera unlockedCam;
     public CinemachineCamera lockedCam;
 
+    public Transform EnemyRoot;
+
+    public GameObject Enemy;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-      /*if (targetLocked != false)
-        {
-            targetLocked = false;
-        }*/
+      
     }
 
     // Update is called once per frame
@@ -46,6 +47,8 @@ public class TargetLockSystem : MonoBehaviour
     public void CamLocked()
     {
         cameraAnimator.SetBool("IsLocked", true);    
+
+
     }
 
     

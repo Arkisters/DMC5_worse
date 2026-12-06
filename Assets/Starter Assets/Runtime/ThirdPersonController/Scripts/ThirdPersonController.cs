@@ -108,11 +108,11 @@ namespace StarterAssets
 
         [SerializeField] private TargetLockSystem targetLockSystem; 
 
-        //private TargetlockSystem _lock;
-
         private const float _threshold = 0.01f;
 
         private bool _hasAnimator;
+
+        
 
         private bool IsCurrentDeviceMouse
         {
@@ -154,6 +154,8 @@ namespace StarterAssets
             // reset our timeouts on start
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
+            
+
         }
 
         private void Update()
@@ -163,12 +165,12 @@ namespace StarterAssets
             JumpAndGravity();
             GroundedCheck();
             Move();
-            CameraLock();
         }
 
         private void LateUpdate()
         {
             CameraRotation();
+            CameraLock();
         }
 
         private void AssignAnimationIDs()
@@ -262,11 +264,15 @@ namespace StarterAssets
             {
                 _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg +
                                   _mainCamera.transform.eulerAngles.y;
+                if (!_input.isTargetLocked)
+                {
                 float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
                     RotationSmoothTime);
+                
 
                 // rotate to face input direction relative to camera position
                 transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+                }
             }
 
 
@@ -361,9 +367,14 @@ namespace StarterAssets
                 return;
             }
 
-            if (_input.isTargetLocked)
+            if (_input.isTargetLocked && targetLockSystem.Enemy != null)
             {
                 targetLockSystem.CamLocked();
+                
+                Vector3 direction = targetLockSystem.Enemy.transform.position - transform.position;
+                direction.y = 0f; // Rotate around the vertical axis only.
+                if (direction.sqrMagnitude > 0.001f)
+                    transform.rotation = Quaternion.LookRotation(direction);
             }
             else
             {
