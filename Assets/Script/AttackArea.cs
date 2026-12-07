@@ -8,13 +8,10 @@ public class AttackArea : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
-        Debug.Log("ATTACK AREA DETECTED: " + other.name);
-
         var damageable = other.GetComponentInParent<IDamageable>();
 
         if (damageable != null)
         {
-            Debug.Log("DAMAGEABLE ENEMY FOUND!");
 
             if (!_damageablesinRange.Contains(damageable))
                 _damageablesinRange.Add(damageable);

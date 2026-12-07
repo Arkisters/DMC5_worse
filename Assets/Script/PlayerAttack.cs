@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,41 +5,63 @@ public class PlayerAttack : MonoBehaviour
 {
     private Animator animator;
 
-    [SerializeField] private float DamageAfterTime;
-
-    [SerializeField] private int Damage;
+    [SerializeField] private int Damage = 5;
 
     [SerializeField] private AttackArea _attackArea;
+
+    private int comboStep = 0;
+    private bool canQueueCombo = false;
+    private bool isAttacking = false;
 
     private void Awake()
     {
         animator = GetComponentInChildren<Animator>();
     }
-    void OnAttack(InputValue value)
+    private void OnAttack(InputValue value)
     {
-        Debug.Log("ATTACK INPUT RECEIVED");
-
         if (!value.isPressed) return;
 
-        Debug.Log("STARTING ATTACK");
-
-        animator.SetTrigger("Attack");
-        StartCoroutine(Hit(false));
+        if (!isAttacking)
+        {
+            StartCombo();
+        }
+        else if (canQueueCombo && comboStep < 2)
+        {
+            comboStep++;
+            animator.SetInteger("Combo", comboStep);
+            canQueueCombo = false;
+        }
     }
 
-    private IEnumerator Hit(bool strong)
+    private void StartCombo()
     {
-        yield return new WaitForSeconds(strong ? DamageAfterTime : 0f);
+        isAttacking = true;
+        comboStep = 1;
 
-        Debug.Log("ATTACK CHECKING FOR ENEMIES");
+        animator.SetInteger("Combo", 1);
+        animator.SetTrigger("Attack");
+    }
 
-        Debug.Log("Enemies in range: " + _attackArea._damageablesinRange.Count);
+    // Called from animation events (via PlayerAnimationEvents)
+    public void OpenComboWindow()  => canQueueCombo = true;
+    public void CloseComboWindow() => canQueueCombo = false;
 
-        foreach (var damageable in _attackArea._damageablesinRange)
+    public void DealDamage()
+    {
+        // Copy the list, since enemies can leave the area while being hit
+        foreach (var target in _attackArea._damageablesinRange.ToArray())
         {
-            Debug.Log("APPLYING DAMAGE");
-
-            damageable.Damage(Damage * (strong ? 3 : 1));
+            target.Damage(Damage);
         }
+    }
+
+    public void FinishCombo()
+    {
+        isAttacking = false;
+        canQueueCombo = false;
+        comboStep = 0;
+
+        animator.SetInteger("Combo", 0);
+        animator.ResetTrigger("Attack");
     }
 }
