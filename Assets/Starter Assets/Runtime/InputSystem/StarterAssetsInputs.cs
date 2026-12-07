@@ -74,13 +74,11 @@ namespace StarterAssets
 
 		public void SprintInput(bool newSprintState)
 		{
-			Debug.Log(newSprintState);
 			sprint = newSprintState;
 		}
 
 		public void TargetLockInput(bool newTargetLockState)
 		{
-			Debug.Log(newTargetLockState);
 			isTargetLocked = newTargetLockState;
 		}
 		
