@@ -5,29 +5,23 @@ using StarterAssets;
 
 public class TargetLockSystem : MonoBehaviour
 {
-    public bool targetLocked;
-    [SerializeField] ThirdPersonController playercontroller;
-    //public Targetme Targetme;
-    [SerializeField] private Animator cameraAnimator;
+    [SerializeField] private Animator cameraAnimator; //drives the state-driven camera
 
-    public CinemachineCamera unlockedCam;
-    public CinemachineCamera lockedCam;
+    public CinemachineCamera unlockedCam; //freelook cam
+    public CinemachineCamera lockedCam; //target lock cam
+    public GameObject Enemy; //enemy we are locked onto
 
-    public Transform EnemyRoot;
+    [SerializeField] private float aimHeight = 1f; //to aim at chest instead of feet.
 
-    public GameObject Enemy;
-
-    [SerializeField] private float aimHeight = 1f;
-
-    public Vector3 AimPoint => Enemy.transform.position + Vector3.up * aimHeight;
+    public Vector3 AimPoint => Enemy.transform.position + Vector3.up * aimHeight; //world position that shots are aimed at.
 
 
-    public void CamUnlocked()
+    public void CamUnlocked() //leave target lock state
     {   
         cameraAnimator.SetBool("IsLocked", false);
     }
 
-    public void CamLocked()
+    public void CamLocked() //enter target lock state
     {
         cameraAnimator.SetBool("IsLocked", true);    
 

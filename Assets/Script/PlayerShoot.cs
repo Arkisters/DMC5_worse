@@ -5,13 +5,13 @@ using UnityEngine.InputSystem;
 
 public class PlayerShoot : MonoBehaviour
 {
-    [SerializeField] private TargetLockSystem targetLockSystem;
+    [SerializeField] private TargetLockSystem targetLockSystem;//provides locked enemy and aim point
     [SerializeField] private int damage = 2;
     [SerializeField] private float fireRate = 0.15f;
-    [SerializeField] private float range = 30f;
-    [SerializeField] private Transform muzzle;
-    [SerializeField] private ParticleSystem muzzleFlash;
-    [SerializeField] private LayerMask hitMask; // exclude the Player layer
+    [SerializeField] private float range = 30f; //max shootingn range
+    [SerializeField] private Transform muzzle; //empty object at the muzzle
+    [SerializeField] private LayerMask hitMask; // what bullets hit
+    [SerializeField] private StyleRank styleRank; //keep track of style
 
     private StarterAssetsInputs input;
     private PlayerAttack playerAttack;
@@ -19,7 +19,7 @@ public class PlayerShoot : MonoBehaviour
     private InputAction shootAction;
     private float nextFireTime;
 
-    private bool IsLocked => input.isTargetLocked && targetLockSystem.Enemy != null;
+    private bool IsLocked => input.isTargetLocked && targetLockSystem.Enemy != null; //only count if locked is held and there is an enemy
 
     private void Awake()
     {
@@ -32,6 +32,7 @@ public class PlayerShoot : MonoBehaviour
 
     private void Update()
     {
+        //only shoot while butten is held, locked on, not swinging sword and past the fire rate delay
         if (!shootAction.IsPressed() || !IsLocked || playerAttack.IsAttacking) return;
         if (Time.time < nextFireTime) return;
 
@@ -41,18 +42,21 @@ public class PlayerShoot : MonoBehaviour
     private void Fire()
     {
         nextFireTime = Time.time + fireRate;
-        animator.SetTrigger("Shoot");
+        animator.SetTrigger("Shoot"); //plays shoot animation for upper body.
 
-        if (muzzleFlash != null) muzzleFlash.Play();
-
-        Vector3 dir = (targetLockSystem.AimPoint - muzzle.position).normalized;
-        Debug.DrawRay(muzzle.position, dir * range, Color.red, 0.5f);
+        Vector3 dir = (targetLockSystem.AimPoint - muzzle.position).normalized; //direction from the gun barrel to the enemy's chest
+        Debug.DrawRay(muzzle.position, dir * range, Color.red, 0.5f); //red line to check shots
 
         if (Physics.Raycast(muzzle.position, dir, out RaycastHit hit, range, hitMask,
-                QueryTriggerInteraction.Ignore))
+                QueryTriggerInteraction.Ignore)) //ignore trigger colliders (sword attack area)
         {
             var damageable = hit.collider.GetComponentInParent<IDamageable>();
-            damageable?.Damage(damage);
+            if (damageable != null)
+            {
+                damageable.Damage(damage);
+                if (styleRank != null) styleRank.AddDamage(damage);
+            }
+            
         }
     }
 }

@@ -359,7 +359,7 @@ namespace StarterAssets
             }
         }
 
-        private void CameraLock()
+        private void CameraLock() //the method that makes it so cameralock works and rotates correctly
         {
             if (targetLockSystem == null)
             {
@@ -371,6 +371,7 @@ namespace StarterAssets
             {
                 targetLockSystem.CamLocked();
                 
+                //makes it so that the player character is always rotated towards the enemy
                 Vector3 direction = targetLockSystem.Enemy.transform.position - transform.position;
                 direction.y = 0f; // Rotate around the vertical axis only.
                 if (direction.sqrMagnitude > 0.001f)
