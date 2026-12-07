@@ -25,11 +25,12 @@ public class PlayerAttack : MonoBehaviour
         {
             StartCombo();
         }
-        else if (canQueueCombo && comboStep < 2)
+        else if (canQueueCombo && comboStep < 2 || comboStep < 3)
         {
             comboStep++;
             animator.SetInteger("Combo", comboStep);
             canQueueCombo = false;
+            Debug.Log(comboStep);
         }
     }
 
