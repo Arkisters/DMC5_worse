@@ -1,8 +1,5 @@
 using UnityEngine;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
-using UnityEngine.InputSystem;
-using System;
 using StarterAssets;
 
 
@@ -20,24 +17,10 @@ public class TargetLockSystem : MonoBehaviour
 
     public GameObject Enemy;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-      
-    }
+    [SerializeField] private float aimHeight = 1f;
 
-    // Update is called once per frame
-    /*void Update()
-    {
-        if (targetLocked == true)
-        {
-             CamLocked();
-        }
-        else
-        {
-            CamUnlocked();
-        }
-    }*/
+    public Vector3 AimPoint => Enemy.transform.position + Vector3.up * aimHeight;
+
 
     public void CamUnlocked()
     {   
